@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e293b">
+  <meta name="description" content="Acompanhamento de Ordem de Serviço - SantoryTec">
+  <title>Acompanhar Ordem de Serviço | SantoryTec</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="dados.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="SantoryTec - início">
+      <span class="brand-mark"><img src="assets/santorytec-logo-original.png" alt=""></span>
+      <span><strong class="brand-name"><span>Santory</span><em>Tec</em></strong><small>ASSISTÊNCIA TÉCNICA</small></span>
+    </a>
+    <span class="top-label">ACOMPANHAMENTO DE OS</span>
+  </header>
+
+  <main class="container">
+    <section id="search-view" class="panel search-panel" hidden>
+      <div class="search-content">
+        <div class="eyebrow">CENTRAL DE ATENDIMENTO</div>
+        <h1>Acompanhe seu equipamento</h1>
+        <p class="muted">Consulte o andamento da sua manutenção de forma simples e acompanhe cada etapa do atendimento.</p>
+        <form id="search-form" class="search-form">
+          <label for="os-code">Código da Ordem de Serviço</label>
+          <div class="search-row">
+            <input id="os-code" name="id" placeholder="Ex.: OS-101" autocomplete="off" required>
+            <button class="btn btn-primary" type="submit">Consultar OS <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+        <div class="security-note"><span class="lock" aria-hidden="true">▣</span><span><strong>Consulta exclusiva</strong><br>Use o código que a equipe Santory enviou para visualizar os detalhes da sua OS.</span></div>
+        <a class="tech-link" href="admin.html">Acesso da equipe técnica <span>→</span></a>
+      </div>
+      <aside class="search-aside" aria-label="Etapas do atendimento">
+        <div class="aside-kicker"><span class="live-dot"></span> SANTORYTEC</div>
+        <h2>Cuidado técnico, com você em cada etapa.</h2>
+        <p>Acompanhe o progresso do serviço, do diagnóstico à liberação do equipamento.</p>
+        <div class="mini-timeline">
+          <div class="mini-step complete"><span class="mini-step-icon">✓</span><span><strong>Recebimento</strong><small>Seu equipamento é registrado</small></span></div>
+          <div class="mini-step active"><span class="mini-step-icon">02</span><span><strong>Análise técnica</strong><small>Identificação e avaliação do problema</small></span></div>
+          <div class="mini-step"><span class="mini-step-icon">03</span><span><strong>Reparo e testes</strong><small>Manutenção e validação final</small></span></div>
+          <div class="mini-step"><span class="mini-step-icon">04</span><span><strong>Pronto para retirada</strong><small>Avisaremos quando estiver concluído</small></span></div>
+        </div>
+        <div class="aside-foot"><span aria-hidden="true">✦</span> Transparência e atenção em todo o atendimento</div>
+      </aside>
+    </section>
+
+    <section id="result-view" hidden>
+      <div class="page-heading">
+        <div><div class="eyebrow">ACOMPANHAMENTO</div><h1>Ordem de Serviço</h1></div>
+        <a class="back-link" href="./">← Nova consulta</a>
+      </div>
+      <div id="os-content"></div>
+    </section>
+
+    <section id="not-found" class="panel empty-state" hidden>
+      <div class="empty-icon">?</div>
+      <h1>OS não encontrada</h1>
+      <p class="muted">Não localizamos uma ordem de serviço com esse código. Confira se digitou corretamente ou fale com o técnico.</p>
+      <a class="btn btn-primary" href="./">Tentar novamente</a>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> SantoryTec · Assistência técnica especializada</footer>
+</body>
+</html>

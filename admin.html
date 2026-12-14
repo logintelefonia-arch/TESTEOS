@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e293b">
+  <title>Gerador de OS | SantoryTec</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="dados.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="SantoryTec - início"><span class="brand-mark"><img src="assets/santorytec-logo-original.png" alt=""></span><span><strong class="brand-name"><span>Santory</span><em>Tec</em></strong><small>ASSISTÊNCIA TÉCNICA</small></span></a>
+    <span class="top-label">ÁREA DO TÉCNICO</span>
+  </header>
+  <main class="container admin-wrap">
+    <div class="page-heading"><div><div class="eyebrow">CADASTRO E ATUALIZAÇÃO</div><h1>Gestão de Ordens de Serviço</h1></div><a class="back-link" href="./">← Ver consulta</a></div>
+    <div class="alert"><strong>Importante sobre segurança:</strong> esta página é estática e não possui autenticação real. Qualquer pessoa que conheça o endereço pode abrir o gerador. Os dados publicados em <code>dados.js</code> são públicos. Não inclua CPF, endereço, senhas ou informações sensíveis.</div>
+    <p class="muted admin-intro">Cadastre uma nova ordem ou selecione uma OS existente para atualizar os dados e publicar uma nova atualização ao cliente.</p>
+    <form id="os-form" class="card">
+      <div class="admin-grid">
+        <div class="field full"><label for="modoOS">O que deseja fazer?</label><select id="modoOS"><option value="nova">Cadastrar nova OS</option><option value="editar">Editar OS existente</option></select></div>
+        <div class="field full" id="os-existente-field" hidden><label for="buscarOS">Buscar OS por código, cliente ou equipamento</label><input id="buscarOS" type="search" placeholder="Digite o código, nome ou equipamento" autocomplete="off"><label class="visually-hidden" for="osExistente">Selecione a OS encontrada</label><select id="osExistente"></select><small class="field-hint">Os campos serão preenchidos com os dados atuais para você revisar e editar.</small></div>
+        <div class="field"><label for="id">Código da OS</label><input id="id" placeholder="Automático se deixar vazio" autocomplete="off"></div>
+        <div class="field"><label for="cliente">Nome do cliente *</label><input id="cliente" required placeholder="Nome do cliente"></div>
+        <div class="field full"><label for="equipamento">Equipamento *</label><input id="equipamento" required placeholder="Ex.: PC Ryzen 5 / Notebook Dell"></div>
+        <div class="field"><label for="dataEntrada">Data de entrada</label><input id="dataEntrada" placeholder="Ex.: 11/12/2026"></div>
+        <div class="field"><label for="previsao">Previsão de entrega</label><input id="previsao" placeholder="Ex.: 15/12/2026 ou A definir"><small class="field-hint">Se ainda não souber a data, deixe em branco e o cliente verá “Ainda não definida”.</small></div>
+        <div class="field full"><label for="defeitoRelatado">Defeito relatado *</label><textarea id="defeitoRelatado" required placeholder="Descreva o problema informado pelo cliente"></textarea></div>
+        <div class="field"><label for="statusAtual">Status atual *</label><select id="statusAtual" required><option value="1">1 - Recebido / Na Fila</option><option value="2">2 - Em Análise / Diagnóstico</option><option value="3">3 - Aguardando Aprovação</option><option value="4">4 - Em Manutenção / Reparo</option><option value="5">5 - Testes Finais</option><option value="6">6 - Pronto para Retirada</option></select></div>
+        <div class="field"><label for="valor">Valor / orçamento</label><input id="valor" placeholder="Ex.: R$ 150,00 ou Em orçamento" value="Em orçamento"></div>
+        <div class="field full"><label for="modeloLaudo">Modelo para laudo / observações</label><select id="modeloLaudo"><option value="">Escolha um modelo (opcional)</option><option value="avaliacao">Avaliação técnica</option><option value="testes">Testes realizados</option><option value="reparo">Reparo efetuado</option><option value="manutencao">Limpeza ou manutenção preventiva</option><option value="sem-falha">Falha não reproduzida</option><option value="pendente">Diagnóstico ainda pendente</option><option value="sem-reparo">Serviço não realizado</option></select><small class="field-hint">O modelo preenche o campo abaixo. Edite o texto para registrar somente o que foi realmente verificado ou realizado.</small></div>
+        <div class="field full"><label for="laudo">Laudo / observações técnicas</label><textarea id="laudo" placeholder="Digite seu laudo ou escolha um modelo acima e complete as informações."></textarea><div id="laudo-placeholder-warning" class="placeholder-warning" role="status" hidden></div></div>
+        <div class="field full"><label for="modeloAtualizacao">Modelo para nova atualização ao cliente</label><select id="modeloAtualizacao"><option value="">Escolha uma sugestão (opcional)</option><option value="recebido">Equipamento recebido</option><option value="diagnostico">Diagnóstico em andamento</option><option value="orcamento">Orçamento enviado ao cliente</option><option value="aprovacao">Aguardando aprovação do cliente</option><option value="reparo">Reparo iniciado</option><option value="peca">Aguardando peça</option><option value="peca-recebida">Peça recebida</option><option value="testes">Testes finais</option><option value="concluido">Serviço concluído</option><option value="sem-falha">Defeito não reproduzido</option><option value="contato">Necessário falar com o cliente</option></select><small class="field-hint">Escolha um texto para começar ou escreva livremente no campo abaixo. Revise antes de publicar.</small></div>
+        <div class="field full"><label for="historicoTexto">Nova atualização para o cliente</label><textarea id="historicoTexto" placeholder="Informe o que foi verificado, realizado ou o que falta para a próxima etapa."></textarea><div id="historico-placeholder-warning" class="placeholder-warning" role="status" hidden></div><small class="field-hint">Ao editar uma OS, esta atualização será acrescentada ao histórico existente. Deixe em branco se não quiser publicar uma nova atualização.</small></div>
+        <div class="field"><label for="whatsappTecnico">WhatsApp do técnico (com DDD)</label><input id="whatsappTecnico" inputmode="numeric" value="5562920060324" placeholder="5562920060324"></div>
+      </div>
+      <div class="admin-actions"><button class="btn btn-primary" id="generate-button" type="submit">Gerar código e link</button><button class="btn btn-secondary" type="reset">Limpar formulário</button></div>
+    </form>
+
+    <section id="output" class="card output" hidden>
+      <div class="section-title"><span class="section-icon">✓</span><h2 id="output-title">Registro gerado</h2></div>
+      <p class="small-note" id="output-instructions">Copie o objeto abaixo e adicione dentro do array <code>window.OS_DATA</code> em <code>dados.js</code>. Depois faça Commit no GitHub.</p>
+      <div class="download-card"><div><strong>Arquivo completo atualizado</strong><small>Baixe e substitua o dados.js atual no GitHub. As outras OS serão mantidas.</small></div><button type="button" class="btn btn-primary" id="download-data">Baixar dados.js</button></div>
+      <details class="file-preview"><summary>Visualizar conteúdo do arquivo</summary><textarea id="file-output" readonly spellcheck="false" aria-label="Conteúdo do arquivo dados.js atualizado"></textarea></details>
+      <div class="copy-row"><strong class="detail-label">CÓDIGO PARA dados.js</strong><button type="button" class="btn btn-secondary" id="copy-code">Copiar código</button></div>
+      <textarea id="code-output" readonly spellcheck="false"></textarea>
+      <div class="copy-row"><strong class="detail-label">LINK DIRETO DO CLIENTE</strong><button type="button" class="btn btn-secondary" id="copy-link">Copiar link</button></div>
+      <textarea id="link-output" class="link-output" readonly></textarea>
+      <div class="copy-row"><strong class="detail-label">MENSAGEM PARA WHATSAPP</strong><button type="button" class="btn btn-green" id="copy-message">Copiar mensagem</button></div>
+      <textarea id="message-output" class="link-output" readonly></textarea>
+      <p class="small-note">O cliente verá a alteração depois que o novo <code>dados.js</code> for enviado ao GitHub e o Pages concluir a publicação.</p>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> SantoryTec · Ferramenta local de geração</footer>
+</body>
+</html>

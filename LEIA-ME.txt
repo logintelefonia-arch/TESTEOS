@@ -1,0 +1,68 @@
+SANTORYTEC - ACOMPANHAMENTO DE ORDEM DE SERVIÇO
+================================================
+
+ARQUIVOS
+- index.html: consulta do cliente e exibição de uma OS por link.
+- style.css: identidade visual e layout responsivo para computador e celular.
+- app.js: consulta do código ?id=, etapas, previsão, histórico e WhatsApp.
+- dados.js: base pública de ordens de serviço do site.
+- admin.html / admin.js: cadastro, edição, modelos de texto, busca, link,
+  mensagem para WhatsApp e download da base atualizada.
+- assets/: imagem da marca SantoryTec.
+
+PUBLICAR NO GITHUB PAGES
+1. Crie um repositório no GitHub (por exemplo, santory-os).
+2. Envie todos os arquivos e a pasta assets para a raiz do repositório.
+3. Abra Settings > Pages.
+4. Em "Build and deployment", escolha "Deploy from a branch".
+5. Selecione a branch main e a pasta /(root), depois salve.
+6. Aguarde o GitHub Pages publicar o site.
+7. Confira a página inicial e uma OS usando um endereço como ?id=OS-101.
+
+COMO CADASTRAR UMA OS
+1. Abra admin.html no site publicado.
+2. Escolha "Cadastrar nova OS" e preencha os dados.
+3. Se quiser, escolha um modelo para o laudo e outro para a atualização ao
+   cliente. Os campos continuam editáveis; você também pode escrever do zero.
+4. Complete todos os trechos entre colchetes que aparecerem nos avisos.
+   O gerador não permite criar o arquivo enquanto houver esses campos pendentes.
+5. Clique em "Gerar código e link" e confira a prévia do dados.js.
+6. Clique em "Baixar dados.js". O arquivo contém as OS existentes e a nova OS.
+7. No GitHub, substitua o conteúdo do dados.js pelo conteúdo do arquivo baixado
+   e faça Commit. Aguarde a publicação antes de enviar o link ao cliente.
+
+COMO EDITAR UMA OS EXISTENTE
+1. Abra admin.html e escolha "Editar OS existente".
+2. Busque pelo código, nome do cliente ou equipamento e selecione a OS.
+3. Revise os dados carregados. Altere o status, previsão, valor, laudo ou outros
+   campos necessários.
+4. Para publicar uma atualização, escolha um modelo ou escreva no campo
+   "Nova atualização para o cliente". A atualização será acrescentada ao
+   histórico existente com data, hora e o status atual da OS.
+5. Complete os trechos entre colchetes que aparecerem nos avisos.
+6. Clique em "Gerar atualização da OS", confira a prévia e baixe o dados.js.
+7. Substitua o conteúdo do dados.js no GitHub pelo arquivo baixado e faça Commit.
+   As outras ordens de serviço são mantidas no arquivo gerado.
+
+O QUE O CLIENTE VÊ
+- O link ?id=OS-xxx abre somente a ordem correspondente, em layout adaptado
+  ao tamanho do dispositivo.
+- A página mostra status, previsão de entrega, detalhes e histórico de etapas.
+- Quando a previsão estiver vazia ou como "A definir", o cliente verá
+  "Ainda não definida".
+- Atualizações antigas que não tinham status salvo aparecem como
+  "Etapa não informada". As novas atualizações registram o status atual.
+- A mensagem de WhatsApp pode ser copiada na área do técnico. O botão de contato
+  na página da OS usa o telefone cadastrado na ordem.
+
+LIMITAÇÕES IMPORTANTES DO SITE ESTÁTICO
+- Não há banco de dados nem gravação automática no GitHub. O gerador prepara e
+  baixa o arquivo dados.js, mas o técnico precisa enviá-lo e fazer Commit.
+- O conteúdo de dados.js é público. O código ?id= não é autenticação e não
+  impede que alguém abra outra OS caso conheça seu código.
+- admin.html não tem autenticação real. Não inclua CPF, endereço residencial,
+  senhas, dados bancários ou outras informações sensíveis.
+- Para o WhatsApp funcionar, informe o telefone com código do país e DDD,
+  somente números. Exemplo para o Brasil: 5562920060324.
+- A fonte visual é carregada do Google Fonts. Se a fonte externa não carregar,
+  o site usa as fontes disponíveis no dispositivo.
